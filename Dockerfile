@@ -38,7 +38,8 @@ WORKDIR /var/www
 # The entrypoint installs deps on first run, then migrates and starts the server.
 # Source is mounted as a volume in development so no COPY is needed here.
 COPY docker/entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
+COPY docker/vite-entrypoint.sh /vite-entrypoint.sh
+RUN chmod +x /entrypoint.sh /vite-entrypoint.sh
 
 EXPOSE 8000 5173
 

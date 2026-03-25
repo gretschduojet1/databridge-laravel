@@ -61,9 +61,7 @@ services:
 
   vite:
     build: .
-    # Skip the DB wait — just install Node deps and start the dev server
-    entrypoint: ["/bin/bash", "-c"]
-    command: "npm install --silent && npm run dev"
+    entrypoint: ["/vite-entrypoint.sh"]
     environment:
       VITE_APP_URL: http://localhost:8000
     env_file: .env
