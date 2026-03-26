@@ -1,15 +1,21 @@
 <?php
 
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\JobController;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\StoreController;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
 Route::get('/', fn () => redirect('/dashboard'));
 
-Route::get('/login', fn () => Inertia::render('Auth/Login'))->name('login');
+Route::get('/login', [LoginController::class, 'show'])->name('login');
 
-Route::get('/dashboard', fn () => Inertia::render('Dashboard'))->name('dashboard');
-Route::get('/customers', fn () => Inertia::render('Customers/Index'))->name('customers');
-Route::get('/orders', fn () => Inertia::render('Orders/Index'))->name('orders');
-Route::get('/products', fn () => Inertia::render('Products/Index'))->name('products');
-Route::get('/stores', fn () => Inertia::render('Stores/Index'))->name('stores');
-Route::get('/jobs', fn () => Inertia::render('Jobs/Index'))->name('jobs');
+Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+Route::get('/customers', [CustomerController::class, 'index'])->name('customers');
+Route::get('/orders', [OrderController::class, 'index'])->name('orders');
+Route::get('/products', [ProductController::class, 'index'])->name('products');
+Route::get('/stores', [StoreController::class, 'index'])->name('stores');
+Route::get('/jobs', [JobController::class, 'index'])->name('jobs');
